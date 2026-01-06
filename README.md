@@ -23,7 +23,8 @@
 - **MSSV:** 23521747
 - **Lớp:** IE212.P11
 - **Học kỳ:** 1, Năm học 2024-2025
-- **GitHub:** [Trunguit1122](https://github.com/tung78952)
+- **Email:** 23521747@gm.uit.edu.vn
+- **GitHub:** [tung78952](https://github.com/tung78952)
 
 ---
 
@@ -100,8 +101,8 @@ Hệ thống gồm 3 thành phần chính:
 4. 🌐 **TCP Stream** → Gửi qua socket đến Spark Server (port 9998)
 5. 📥 **Spark Server** → Nhận và giải mã packet thành numpy array
 6. ⚡ **Spark RDD** → `spark_context.parallelize([frame]).map(remove_background).collect()`
-7. 🤖 **MediaPipe** → Phân đoạn người/nền, thay nền thành màu xám (192, 192, 192)
-8. 📤 **Response** → Encode kết quả thành JPEG, gửi về client qua TCP
+7. 🤖 **MediaPipe** → Phân đoạn người/nền, thay nền thành màu xanh lá cây (0, 177, 64) - Green screen effect
+8. 📤 **Response** → Encode kết quả thành JPEG chất lượng cao (92%), gửi về client qua TCP
 9. 🖥️ **Display** → Streamlit nhận và hiển thị frame đã xử lý
 
 ---
@@ -149,8 +150,8 @@ Lab04-BackgroundRemover/
 #### Bước 1: Clone Repository
 
 ```bash
-git clone https://github.com/Trunguit1122/Lab4-IE212.git
-cd Lab4-IE212
+git clone https://github.com/tung78952/lab4-bigdata.git
+cd lab4-bigdata
 ```
 
 #### Bước 2: Khởi động hệ thống
@@ -181,7 +182,7 @@ http://localhost:8080
 1. Truy cập `http://localhost:8501`
 2. Cho phép trình duyệt truy cập webcam
 3. Nhấn **START** để bắt đầu xử lý
-4. Video sẽ hiển thị với nền đã được thay thế màu xám
+4. Video sẽ hiển thị với nền đã được thay thế màu xanh lá cây (green screen effect)
 
 ### Kiểm Tra Logs
 
@@ -304,18 +305,18 @@ def handle_client(conn):
 
 **Algorithm:**
 ```python
-def remove_background(image, bg_color=(192, 192, 192)):
+def remove_background(image, bg_color=(0, 177, 64)):
     # 1. MediaPipe segmentation
     results = segmenter.process(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
     mask = results.segmentation_mask
     
-    # 2. Threshold mask (person > 0.2)
-    condition = mask > 0.2
+    # 2. Threshold mask (person > 0.3) - Improved accuracy
+    condition = mask > 0.3
     
-    # 3. Create background color image
+    # 3. Create background color image (Green screen effect)
     bg_image = np.full(image.shape, bg_color, dtype=np.uint8)
     
-    # 4. Composite: person = original, background = gray
+    # 4. Composite: person = original, background = green
     output = np.where(condition[:, :, np.newaxis], image, bg_image)
     
     return output
@@ -520,6 +521,7 @@ docker-compose scale spark-worker=4
 ✅ Áp dụng AI (MediaPipe) vào Big Data pipeline  
 ✅ Deploy hoàn chỉnh với Docker Compose  
 ✅ Đạt yêu cầu bài tập: Stream + Spark + Real-time display  
+✅ Tùy chỉnh giao diện: Green screen effect, UI nâng cấp với emoji, chất lượng JPEG cao  
 
 ### Bài Học Kinh Nghiệm
 
@@ -534,13 +536,13 @@ docker-compose scale spark-worker=4
 
 <div align="center">
 
-**Made with ❤️ by Trần Nguyễn Đức Trung**
+**Made with ❤️ by Trần Phan Thanh Tùng**
 
 *IE212 - Big Data Technologies - UIT 2024-2025*
 
 ---
 
-📧 **Contact:** 23521687@gm.uit.edu.vn  
-🔗 **GitHub:** [Trunguit1122](https://github.com/Trunguit1122)
+📧 **Contact:** 23521747@gm.uit.edu.vn  
+🔗 **GitHub:** [tung78952](https://github.com/tung78952/lab4-bigdata)
 
 </div>
